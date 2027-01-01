@@ -2,6 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var mobile = window.matchMedia("(max-width: 820px), (pointer: coarse)").matches || window.innerWidth < 820;
+        var url = "./hero/" + (mobile ? "hero-1280.mp4" : "hero-1600.mp4") + "?v=7";
+        window.__heroVideoFetch = fetch(url, { priority: "high" });
+        window.__heroVideoFetch.catch(function () {});
+      })();
+    </script>
     <link rel="icon" type="image/webp" href="./images/brand/shilanyas-logo-light.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shilanyas Architects — Architecture, Interiors &amp; Structures | Lucknow</title>
@@ -18,9 +27,9 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DOROgYYE.js"></script>
+    <script type="module" crossorigin src="./assets/index-B33MKYE4.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/motion-DdEiTQuA.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BQVsXvUS.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C4YtUXR9.css">
   </head>
   <body>
     <!-- Top Blueprint Scroll Progress Line -->
@@ -114,11 +123,16 @@
             <source media="(max-width: 820px)" srcset="./hero/poster.webp" />
             <img class="hero-poster" src="./hero/poster.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
           </picture>
-          <video id="construction-video" class="hero-canvas hero-video" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+          <video id="construction-video" class="hero-canvas hero-video" muted playsinline webkit-playsinline preload="none" disablepictureinpicture poster="./hero/poster.webp" aria-hidden="true"></video>
           <img id="hero-s2" class="hero-canvas hero-still" alt="" aria-hidden="true" decoding="async" />
           <img id="hero-s3" class="hero-canvas hero-still" alt="" aria-hidden="true" decoding="async" />
           <div class="hero-vignette" aria-hidden="true"></div>
-          
+
+          <div class="hero-loader" role="status" aria-live="off">
+            <span class="hero-loader__label">Loading animation 0%</span>
+            <span class="hero-loader__track" role="presentation"><span class="hero-loader__fill"></span></span>
+          </div>
+
           <!-- Reduced-motion: static finished residence -->
           <div class="hero-fallback" id="hero-fallback">
             <img
@@ -200,7 +214,7 @@
             <div class="morph-frame" id="morph-frame" data-cursor="DRAG">
               <!-- Layer 1: Real Built/Rendered Elevation -->
               <img
-                src="./images/projects/28-site-shailendra-yadav.webp"
+                data-defer-src="./images/projects/28-site-shailendra-yadav.webp"
                 alt="Mr. Shailendra Yadav Residence, Lucknow — Elevation by Shilanyas Architects"
                 class="morph-layer morph-layer--photo"
                 loading="lazy"
@@ -286,7 +300,7 @@
               <div class="studio-visuals reveal">
                 <figure class="studio-photo-card studio-photo-card--main">
                   <img
-                    src="./images/instagram/16-studio-team.webp"
+                    data-defer-src="./images/instagram/16-studio-team.webp"
                     alt="Shilanyas Architects studio team at work in Lucknow"
                     loading="lazy"
                   />
@@ -297,7 +311,7 @@
                 </figure>
                 <figure class="studio-photo-card studio-photo-card--accent">
                   <img
-                    src="./images/instagram/17-material-selection.webp"
+                    data-defer-src="./images/instagram/17-material-selection.webp"
                     alt="Material selection for interiors in Lucknow"
                     loading="lazy"
                   />
@@ -556,7 +570,7 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <img
-              src="./images/brand/shilanyas-logo-light.webp"
+              data-defer-src="./images/brand/shilanyas-logo-light.webp"
               alt="Shilanyas Architects"
               width="170"
               height="52"
